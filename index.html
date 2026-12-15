@@ -99,6 +99,15 @@
   .checks{list-style:none;padding:0;margin:0}
   .checks li{padding:6px 0;border-bottom:1px solid var(--border);font-size:14.5px}
   .checks li:last-child{border-bottom:none}
+
+  .flight{background:#2b2b2e;color:#f2f2f2;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .flight .route{font-weight:700;font-size:16px}
+  .flight .meta{color:#bdbdc2;font-size:13.5px;margin-top:2px}
+  .flight .times{font-size:15px;margin-top:6px}
+  .flight .note{color:#d8d8dc;font-size:13.5px;margin-top:4px}
+  .flight .tag{display:inline-block;background:#3a3a3e;border:1px solid #55555a;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-right:6px}
+  .stay{background:var(--teal-soft);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .stay .route{font-weight:700;color:var(--teal)}
 </style>
 </head>
 <body>
@@ -125,20 +134,28 @@
   </div>
 
   <h2>1 · Itinerary — B1</h2>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Leg</th><th>Date</th><th>Flight / plan</th><th>Times</th><th>Notes</th></tr></thead>
-    <tbody>
-      <tr><td>Wellington → Auckland</td><td>Fri 5 Feb 2027</td><td>NZ468 · A320</td><td>17:10 → 18:15</td><td>Transit Auckland 2h 15m</td></tr>
-      <tr><td>Auckland → Vancouver</td><td>Fri 5 Feb 2027</td><td>NZ24 · 777-300ER</td><td>20:30 → 13:30 Fri</td><td>Economy (S), 1 bag 23kg</td></tr>
-      <tr><td>Vancouver → Montreal</td><td>Sat 6 Feb 2027</td><td>AC314 red-eye</td><td>00:15 → 07:10</td><td>Maximises Montreal time; or overnight in Vancouver + daytime flight</td></tr>
-      <tr><td>Montreal</td><td>Sat 6 – Wed 10 Feb</td><td>With family, friends &amp; cats</td><td>—</td><td>Waitangi weekend (Mon 8 Feb holiday)</td></tr>
-      <tr><td>Montreal → Vancouver (with cats)</td><td>Wed 10 Feb 2027</td><td>AC301 · A330</td><td>07:30 → 11:25</td><td>Cats in cargo; confirm pet acceptance/aircraft</td></tr>
-      <tr><td>Vancouver rest</td><td>Wed 10 – Thu 11 Feb</td><td>Overnight at relative's</td><td>≈32 hours</td><td>Cats rest a full night + day before long haul</td></tr>
-      <tr><td>Vancouver → Auckland (with cats)</td><td>Thu 11 Feb 2027</td><td>NZ23 · 777-300ER</td><td>19:35 → 05:30 Sat 13 Feb</td><td>Cats go straight to Auckland quarantine on arrival</td></tr>
-      <tr><td>Auckland → Wellington (Chen)</td><td>Sat 13 Feb 2027</td><td>NZ417 · A320</td><td>10:05 → 11:15</td><td>Transit Auckland 4h 35m; home Sat, recover Sun</td></tr>
-      <tr><td>Quarantine, Auckland</td><td>Sat 13 – Tue 23 Feb</td><td>10-day minimum (Day 0 = 13 Feb, Day 10 = 23 Feb)</td><td>Release Tue 23 Feb, collect early afternoon*</td><td>Tuesday release avoids the Wed/Thu MPI travel surcharge in the quote</td></tr>
-      <tr><td>Drive collection</td><td>Tue 23 Feb 2027</td><td>Drive Auckland → Wellington with cats</td><td>Collect ~13:00–14:30*</td><td>Extra leave day Tue 23 Feb; drive up Mon evening (halfway/Auckland) to avoid a 4am start</td></tr>
-    </tbody></table></div>
+  <div class="flight"><div class="route">Wellington → Vancouver · Fri 5 Feb 2027</div>
+    <div class="meta">Economy (S) · 1 bag 23kg</div>
+    <div class="times"><span class="tag">NZ468</span>17:10 → 18:15 Auckland · transit 2h 15m</div>
+    <div class="times"><span class="tag">NZ24</span>20:30 → 13:30 Fri Vancouver · 777-300ER</div></div>
+  <div class="flight"><div class="route">Vancouver → Montreal · Sat 6 Feb 2027</div>
+    <div class="times"><span class="tag">AC314</span>00:15 → 07:10 · red-eye</div>
+    <div class="note">Maximises Montreal time; or overnight in Vancouver + daytime flight.</div></div>
+  <div class="stay"><div class="route">Montreal · Sat 6 – Wed 10 Feb</div>
+    <div>With family, friends &amp; cats · Waitangi weekend (Mon 8 Feb holiday)</div></div>
+  <div class="flight"><div class="route">Montreal → Vancouver, with cats · Wed 10 Feb 2027</div>
+    <div class="times"><span class="tag">AC301</span>07:30 → 11:25 · A330</div>
+    <div class="note">Cats in cargo; confirm pet acceptance/aircraft. Then ≈32 hours' rest at your relative's before the long haul.</div></div>
+  <div class="flight"><div class="route">Vancouver → Auckland, with cats · Thu 11 Feb 2027</div>
+    <div class="times"><span class="tag">NZ23</span>19:35 → 05:30 Sat 13 Feb · 777-300ER</div>
+    <div class="note">Cats go straight to Auckland quarantine on arrival.</div></div>
+  <div class="flight"><div class="route">Auckland → Wellington · Sat 13 Feb 2027</div>
+    <div class="times"><span class="tag">NZ417</span>10:05 → 11:15 · transit Auckland 4h 35m</div>
+    <div class="note">Home Saturday, Sunday to recover.</div></div>
+  <div class="stay"><div class="route">Quarantine, Auckland · Sat 13 – Tue 23 Feb</div>
+    <div>10-day minimum (Day 0 = 13 Feb, Day 10 = 23 Feb). Release Tue 23 Feb, collect early afternoon* — Tuesday avoids the Wed/Thu MPI travel surcharge.</div></div>
+  <div class="stay"><div class="route">Drive collection · Tue 23 Feb 2027</div>
+    <div>Collect ~13:00–14:30*, drive Auckland → Wellington with the cats. Extra leave day; drive up Mon evening to avoid a 4am start.</div></div>
   <p class="hint">*Release/collection time to be confirmed by the facility after MPI's first inspection; collection is generally early afternoon on release day. Leave: Tue 9 – Fri 12 Feb (4 days) + Tue 23 Feb collection (1 day) = 5 days total. Quarantine quote received: NZ$2,521.41 total incl. GST for 10 days / 2 cats (valid 14 days; excludes MPI import permit application). Arrival Sat 05:30 is outside the quote's after-hours pickup window (18:00–05:00), so the NZ$200 airport pickup in the quote applies, not the NZ$330 fee — confirm with facility. Flight estimates checked 12 Dec 2026, economy, 1 adult; Air Canada promo estimate assumes 30% off base fare only. Cat cargo, vet/CFIA and transporter fees not included.</p>
 
 
