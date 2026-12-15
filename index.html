@@ -113,8 +113,7 @@
     </div>
   </div>
 
-  <h2>1 · Itinerary — Option B1 (chosen)</h2>
-  <div class="cards" id="optionCards"></div>
+  <h2>1 · Itinerary — B1</h2>
   <div class="tablewrap"><table>
     <thead><tr><th>Leg</th><th>Date</th><th>Flight / plan</th><th>Times</th><th>Notes</th></tr></thead>
     <tbody>
@@ -144,7 +143,7 @@
       <div class="sub">Sum of prices you fill in below</div>
     </div>
     <div class="stat">
-      <div class="label">Estimated flights (Option B1)</div>
+      <div class="label">Estimated flights (B1)</div>
       <div class="value" id="estFlights">—</div>
       <div class="sub" id="estFlightsSub">Estimate only, not counted in actuals</div>
     </div>
@@ -211,8 +210,6 @@ function defaultItems(){
     ["Annual leave","Annual leave approved","Tick once your manager/HR confirms. Note the approval reference."],
     ["Flights","Air NZ return Wellington ⇄ Vancouver","NZ24 out 20:30→13:30, NZ23 back 19:35→05:30+2. 1 checked bag included in sampled fares."],
     ["Flights","Air Canada return Vancouver ⇄ Montreal","Use your 30% promo code (estimate assumes 30% off base fare only). Standard economy; checked bag extra."],
-    ["Flights","Outbound Vancouver choice decided","NZ24 lands 13:30 — too late for the last daytime Montreal flight (13:50). Choose: 00:15 red-eye AC314 → Montreal 07:10, or overnight in Vancouver + daytime flight."],
-    ["Flights","Seat selection / baggage extras","Optional extras on either ticket."],
     ["Cats & paperwork","Rabies sample date verified","Sample must be ≥3 months before shipment (drawn by ~6–13 Nov 2026 for early Feb). Also confirm primary vaccination ≥6 months before shipment or boosters continuously valid."],
     ["Cats & paperwork","MPI import permit application submitted","Apply ≥8 weeks ahead; allow 30 working days. Application must include the signed quarantine booking."],
     ["Cats & paperwork","Quarantine facility booked (Auckland)","10-day minimum at an MPI-approved facility. Cats arrive Auckland only and go straight to quarantine — they don't continue to Wellington on arrival day."],
@@ -226,10 +223,6 @@ function defaultItems(){
     ["Cats & paperwork","Auckland quarantine collection confirmed","Cats arrive Auckland Sat 13 Feb 05:30; facility airport pickup quoted NZ$200 (outside 18:00–05:00 after-hours window — confirm). Release Tue 23 Feb avoids Wed/Thu MPI travel surcharge."],
     ["Cats & paperwork","Drive Auckland → Wellington with cats","Collect Tue 23 Feb early afternoon (confirm exact time); drive up Mon 22 Feb evening. Quarantine quote NZ$2,521.41 incl. GST, valid 14 days, excludes import permit."],
     ["Stay & logistics","Vancouver relative overnight confirmed","Return night with the cats so they rest before the long haul (plus outbound night if you choose that option)."],
-    ["Stay & logistics","Montreal stay arranged","Where you'll stay with the cats before departure."],
-    ["Stay & logistics","Airport transfers","Wellington, Vancouver, Montreal, Auckland as needed."],
-    ["Stay & logistics","Travel insurance","Check cover for trip disruption; pet-related cover is usually separate."],
-    ["Stay & logistics","Passport / visa check","Passport validity and any entry requirements for Canada and re-entry to NZ."]
   ];
   return raw.map(function(r, i){
     return { id:"item-"+(i+1), category:r[0], title:r[1], hint:r[2],
@@ -269,24 +262,10 @@ function optionById(id){
 function isConfirmed(item){ return item.status === "Confirmed" || item.status === "Done"; }
 
 function renderOptions(){
-  var cards = OPTIONS.filter(function(o){ return o.featured; }).map(function(o){
-    var sel = state.selectedOption === o.id;
-    return '<div class="opt' + (sel ? " selected" : "") + '" data-option="' + o.id + '">' +
-      "<h3>" + esc(o.name) + '<span class="badge' + (o.id==="A1" ? " alt" : "") + '">' + esc(o.badge) + "</span></h3>" +
-      '<div class="hint">' + esc(o.tagline) + "</div>" +
-      '<div class="price">' + esc(o.promoShort) + ' <small>estimated total with 30% promo</small></div>' +
-      '<div class="hint">Before promo: ' + esc(o.total) + "</div>" +
-      "<ul>" + o.points.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
-      '<label class="pick"><input type="radio" name="preferred" value="' + o.id + '"' +
-        (sel ? " checked" : "") + "> Chosen itinerary</label></div>";
-  }).join("");
-  document.getElementById("optionCards").innerHTML = cards;
-
-
-  var chosen = optionById(state.selectedOption);
+  var chosen = optionById("B1");
   document.getElementById("estFlights").textContent = chosen.promoShort;
   document.getElementById("estFlightsSub").textContent =
-    "Option " + chosen.id + " estimate with promo — not counted in actuals";
+    "B1 estimate with promo — not counted in actuals";
 }
 
 function statusPill(status){
@@ -392,13 +371,6 @@ document.addEventListener("input", function(e){
   }
 });
 /* Clicking a featured card selects it */
-document.getElementById("optionCards").addEventListener("click", function(e){
-  var card = e.target.closest ? e.target.closest(".opt") : null;
-  if(card && e.target.type !== "radio"){
-    state.selectedOption = card.getAttribute("data-option");
-    save(); renderOptions();
-  }
-});
 /* Delete item */
 document.getElementById("checklist").addEventListener("click", function(e){
   if(e.target.getAttribute("data-action") !== "delete") return;
