@@ -88,6 +88,17 @@
   .status-pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#eee2cf;color:#6b6252;white-space:nowrap}
   .status-pill.booked{background:var(--warn-bg);color:#8a6d1a}
   .status-pill.confirmed{background:var(--teal-soft);color:var(--teal)}
+
+  .checker{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+  .checker h3{margin-top:0}
+  .verdict{font-weight:700;padding:10px 12px;border-radius:10px;margin:12px 0}
+  .verdict.pass{background:var(--teal-soft);color:var(--teal)}
+  .verdict.warn{background:var(--warn-bg);color:#8a6d1a}
+  .verdict.fail{background:var(--danger-bg);color:#9c3d1e}
+  .verdict.todo{background:#eee2cf;color:#6b6252}
+  .checks{list-style:none;padding:0;margin:0}
+  .checks li{padding:6px 0;border-bottom:1px solid var(--border);font-size:14.5px}
+  .checks li:last-child{border-bottom:none}
 </style>
 </head>
 <body>
@@ -130,7 +141,20 @@
     </tbody></table></div>
   <p class="hint">*Release/collection time to be confirmed by the facility after MPI's first inspection; collection is generally early afternoon on release day. Leave: Tue 9 – Fri 12 Feb (4 days) + Tue 23 Feb collection (1 day) = 5 days total. Quarantine quote received: NZ$2,521.41 total incl. GST for 10 days / 2 cats (valid 14 days; excludes MPI import permit application). Arrival Sat 05:30 is outside the quote's after-hours pickup window (18:00–05:00), so the NZ$200 airport pickup in the quote applies, not the NZ$330 fee — confirm with facility. Flight estimates checked 12 Dec 2026, economy, 1 adult; Air Canada promo estimate assumes 30% off base fare only. Cat cargo, vet/CFIA and transporter fees not included.</p>
 
-  <h2>2 · Budget &amp; progress</h2>
+
+  <h2>2 · Rabies &amp; vaccine checker</h2>
+  <p class="hint">Enter each cat's details — the site checks them against MPI's Category 3 (Canada) timing rules for the
+  shipment date below. Saved automatically in this browser. This is a planning check only, not MPI/CFIA approval —
+  your vet/transporter must confirm the actual records, vaccine product and lab.</p>
+  <div class="checker">
+    <div class="fields" style="margin-top:0">
+      <div><label>Shipment date (YVR departure)</label><input type="date" id="shipDate" value="2027-02-11"></div>
+    </div>
+    <p class="hint" id="deadlines"></p>
+  </div>
+  <div id="catCheckers"></div>
+
+  <h2>3 · Budget &amp; progress</h2>
   <div class="summary">
     <div class="stat">
       <div class="label">Entered actuals — NZD</div>
@@ -154,7 +178,7 @@
     </div>
   </div>
 
-  <h2>3 · Checklist</h2>
+  <h2>4 · Checklist</h2>
   <p class="hint">Tick the box when something is confirmed. Everything you type is saved
   automatically in this browser (localStorage) — use Export to back it up or move it.</p>
   <div id="checklist"></div>
@@ -429,6 +453,106 @@ document.getElementById("resetBtn").addEventListener("click", function(){
 });
 
 renderAll();
+
+/* ---- Rabies & vaccine checker ---- */
+var CAT_FIELDS=[
+ ["name","Cat name","text"],["dob","Date of birth","date"],["chip","Microchip implant date","date"],
+ ["primary","Primary rabies vaccination","date"],["prevExpiry","Previous rabies vaccine expiry","date"],
+ ["booster","Latest booster date","date"],["expiry","Latest rabies vaccine expiry","date"],
+ ["sample","RNATT sample collection date","date"],["result","RNATT result (IU/mL)","number"],
+ ["scan1","ID-check scan 1 date","date"],["scan2","ID-check scan 2 date","date"],
+ ["fvrcpExpiry","FVRCP expiry date","date"]];
+function dval(v){return v?new Date(v+"T00:00:00"):null;}
+function fmt(d){return d?d.toLocaleDateString("en-NZ",{day:"numeric",month:"short",year:"numeric"}):"—";}
+function addMonths(d,m){var x=new Date(d);x.setMonth(x.getMonth()+m);return x;}
+function loadCats(){try{return JSON.parse(localStorage.getItem("catTripPlanner.cats")||"[{},{},{}]");}catch(e){return [{},{},{}];}}
+var catData=loadCats();
+function saveCats(){localStorage.setItem("catTripPlanner.cats",JSON.stringify(catData));}
+function checkCat(c,ship){
+  var out=[];function add(st,msg){out.push({st:st,msg:msg});}
+  var dob=dval(c.dob),chip=dval(c.chip),prim=dval(c.primary),prev=dval(c.prevExpiry),
+      boost=dval(c.booster),exp=dval(c.expiry),samp=dval(c.sample),
+      s1=dval(c.scan1),s2=dval(c.scan2),fv=dval(c.fvrcpExpiry);
+  var sixBefore=addMonths(ship,-6),threeBefore=addMonths(ship,-3),twelveBefore=addMonths(ship,-12),tfBefore=addMonths(ship,-24);
+  if(!prim)add("todo","Primary rabies vaccination date not entered yet.");
+  else{
+    if(dob){var wks=(prim-dob)/6048e5;add(wks>=12?"pass":"fail","Primary vaccination at "+Math.floor(wks)+" weeks old (must be ≥12 weeks).");}
+    add(prim<=sixBefore?"pass":"fail","Primary vaccination "+fmt(prim)+" — must be on/before "+fmt(sixBefore)+" (≥6 months before shipment).");
+  }
+  if(chip&&prim)add(chip<=prim?"pass":"fail","Microchip "+fmt(chip)+" must be implanted on/before primary vaccination "+fmt(prim)+".");
+  else if(prim)add("todo","Microchip implant date not entered — chip must be in before/at rabies vaccination and RNATT sampling, and recorded on every record.");
+  if(boost&&prev){
+    if(boost<=prev)add("pass","Booster "+fmt(boost)+" given before previous expiry "+fmt(prev)+" — validity continuous.");
+    else add(boost<=sixBefore?"warn":"fail","Booster "+fmt(boost)+" was AFTER previous expiry "+fmt(prev)+" — it counts as a new primary, so it must be on/before "+fmt(sixBefore)+".");
+  }else if(boost)add("todo","Enter the previous vaccine expiry to check the booster was given before it lapsed (a lapse restarts the 6-month clock).");
+  if(exp)add(exp>=ship?"pass":"fail","Latest rabies expiry "+fmt(exp)+" must be on/after shipment "+fmt(ship)+".");
+  else add("todo","Latest rabies vaccine expiry not entered — validity must run continuously until shipment.");
+  if(!samp)add("todo","RNATT sample collection date not entered yet (sample date, not result date).");
+  else{
+    if(samp>threeBefore)add("fail","RNATT sample "+fmt(samp)+" is too recent — must be on/before "+fmt(threeBefore)+" (≥3 months before shipment). Earliest shipment on this sample: "+fmt(addMonths(samp,3))+".");
+    else if(samp>=twelveBefore)add("pass","RNATT sample "+fmt(samp)+" is inside the 3–12 month window ("+fmt(twelveBefore)+" to "+fmt(threeBefore)+").");
+    else if(samp>=tfBefore)add("warn","RNATT sample "+fmt(samp)+" is 12–24 months before shipment: outside the 2026 standard's 12-month window, but the 2021 standard (24 months) is accepted in transition until 1 Apr 2027 — confirm which standard your certificate uses.");
+    else add("fail","RNATT sample "+fmt(samp)+" is more than 24 months before shipment — a new sample is needed.");
+    if(prim)add(samp>prim?"pass":"fail","RNATT sample must be taken after rabies vaccination.");
+    if(chip)add(chip<=samp?"pass":"fail","Microchip must be implanted on/before RNATT sampling "+fmt(samp)+".");
+    // ID-check scans
+    if(samp>threeBefore){}
+    else if(samp>sixBefore){
+      add(s1&&s1<=sixBefore?"pass":"warn","Sample is 3–6 months before shipment, so ID-check scan 1 must be on/before "+fmt(sixBefore)+(s1?" (entered "+fmt(s1)+")":" — not entered")+".");
+      add(s2&&s2<samp?"pass":"warn","ID-check scan 2 must be before the sample "+fmt(samp)+(s2?" (entered "+fmt(s2)+")":" — not entered")+".");
+    }else{
+      var scan=s1||s2;
+      add(scan&&scan<samp?"pass":"warn","ID-check scan must be before the RNATT sample "+fmt(samp)+(scan?" (entered "+fmt(scan)+")":" — not entered")+". (Required under the 2026 standard; transition applies until 1 Apr 2027.)");
+    }
+  }
+  if(c.result===""||c.result==null)add("todo","RNATT result not entered yet.");
+  else add(parseFloat(c.result)>=0.5?"pass":"fail","RNATT result "+c.result+" IU/mL — must be ≥0.5 IU/mL.");
+  add(c.lab==="yes"?"pass":(c.lab==="no"?"fail":"todo"),c.lab==="yes"?"RNATT done at an approved lab.":(c.lab==="no"?"Lab is not approved — RNATT must be at an MPI-accepted approved lab.":"Confirm the RNATT lab is MPI-accepted/approved."));
+  if(fv)add(fv>=ship?"pass":"fail","FVRCP expiry "+fmt(fv)+" must be on/after shipment "+fmt(ship)+" (quarantine entry vaccination).");
+  return out;
+}
+function renderCheckers(){
+  var ship=dval(document.getElementById("shipDate").value)||new Date(2027,1,11);
+  document.getElementById("deadlines").textContent="For shipment "+fmt(ship)+": primary rabies on/before "+fmt(addMonths(ship,-6))+
+    " · RNATT sample between "+fmt(addMonths(ship,-12))+" and "+fmt(addMonths(ship,-3))+" · result ≥0.5 IU/mL · rabies validity continuous until shipment.";
+  var html="";
+  for(var i=0;i<2;i++){
+    var c=catData[i]||{};
+    html+='<div class="checker"><h3>🐱 Cat '+(i+1)+(c.name?" — "+esc(c.name):"")+'</h3><div class="fields">';
+    CAT_FIELDS.forEach(function(f){
+      html+='<div><label>'+f[1]+'</label><input type="'+f[2]+'" '+(f[2]==="number"?'step="0.01" min="0"':'')+
+        ' data-cat="'+i+'" data-cfield="'+f[0]+'" value="'+esc(c[f[0]]||"")+'"></div>';
+    });
+    html+='<div><label>RNATT lab approved?</label><select data-cat="'+i+'" data-cfield="lab">'+
+      '<option value=""'+(!c.lab?" selected":"")+'>Not sure</option>'+
+      '<option value="yes"'+(c.lab==="yes"?" selected":"")+'>Yes</option>'+
+      '<option value="no"'+(c.lab==="no"?" selected":"")+'>No</option></select></div>';
+    html+='</div>';
+    var checks=checkCat(c,ship);
+    var worst=checks.some(function(x){return x.st==="fail";})?"fail":
+      checks.some(function(x){return x.st==="todo";})?"todo":
+      checks.some(function(x){return x.st==="warn";})?"warn":"pass";
+    var label={pass:"✅ Looks compliant for "+fmt(ship)+" — vet/transporter to confirm records.",
+      warn:"⚠️ Mostly OK, but check the warnings below.",
+      fail:"❌ Not compliant for "+fmt(ship)+" yet — see failures below.",
+      todo:"✏️ Enter the details above to complete the check."}[worst];
+    html+='<div class="verdict '+worst+'">'+label+'</div><ul class="checks">'+
+      checks.map(function(x){return '<li>'+({pass:"✅",warn:"⚠️",fail:"❌",todo:"✏️"}[x.st])+' '+esc(x.msg)+'</li>';}).join("")+
+      '</ul></div>';
+  }
+  document.getElementById("catCheckers").innerHTML=html;
+}
+document.getElementById("catCheckers").addEventListener("input",function(e){
+  var t=e.target;if(t.dataset.cat==null)return;
+  catData[+t.dataset.cat][t.dataset.cfield]=t.value;saveCats();renderCheckers();
+  var again=document.querySelector('[data-cat="'+t.dataset.cat+'"][data-cfield="'+t.dataset.cfield+'"]');
+  if(again&&document.activeElement!==again){again.focus();}
+});
+document.getElementById("shipDate").addEventListener("input",function(){
+  catData[2]={ship:this.value};saveCats();renderCheckers();
+});
+if(catData[2]&&catData[2].ship)document.getElementById("shipDate").value=catData[2].ship;
+renderCheckers();
 </script>
 </body>
 </html>
