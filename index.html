@@ -141,11 +141,11 @@
   <div class="flight"><div class="route">Vancouver → Montreal · Sat 6 Feb 2027</div>
     <div class="times"><span class="tag">AC314</span>00:15 → 07:10 · red-eye</div>
     <div class="note">Maximises Montreal time; or overnight in Vancouver + daytime flight.</div></div>
-  <div class="stay"><div class="route">Montreal · Sat 6 – Wed 10 Feb</div>
+  <div class="stay"><div class="route">Montreal · Sat 6 – Thu 11 Feb</div>
     <div>With family, friends &amp; cats · Waitangi weekend (Mon 8 Feb holiday)</div></div>
-  <div class="flight"><div class="route">Montreal → Vancouver, with cats · Wed 10 Feb 2027</div>
+  <div class="flight"><div class="route">Montreal → Vancouver, with cats · Thu 11 Feb 2027</div>
     <div class="times"><span class="tag">AC301</span>07:30 → 11:25 · A330</div>
-    <div class="note">Cats in cargo; confirm pet acceptance/aircraft. Then ≈32 hours' rest at your relative's before the long haul.</div></div>
+    <div class="note">Cats fly with you in cargo — you don't separate. ≈8 hours in Vancouver before NZ23; transporter to confirm same-day cargo transfer and where cats wait.</div></div>
   <div class="flight"><div class="route">Vancouver → Auckland, with cats · Thu 11 Feb 2027</div>
     <div class="times"><span class="tag">NZ23</span>19:35 → 05:30 Sat 13 Feb · 777-300ER</div>
     <div class="note">Cats go straight to Auckland quarantine on arrival.</div></div>
@@ -233,14 +233,14 @@ var CATEGORIES = ["Annual leave", "Flights", "Cats & paperwork", "Stay & logisti
 var OPTIONS = [
   { id:"B1", name:"Option B1 — chosen", badge:"Chosen", featured:true,
     tagline:"Depart Fri 5 Feb · home Sat 13 Feb · collect cats Tue 23 Feb",
-    leave:"5 (9–12 Feb + 23 Feb)", depart:"Fri 5 Feb", montreal:"6–10 Feb",
-    cats:"10 Feb / 11 Feb", home:"Sat 13 Feb",
+    leave:"5 (9–12 Feb + 23 Feb)", depart:"Fri 5 Feb", montreal:"6–11 Feb",
+    cats:"11 Feb / 11 Feb", home:"Sat 13 Feb",
     total:"≈ CAD 2,705–2,825 (NZ$3,496–3,651)", promo:"≈ CAD 2,546–2,632 (NZ$3,291–3,402)",
     promoShort:"CAD 2,546–2,632",
     points:[
       "Fri 5 Feb NZ468 Wellington 17:10 → Auckland 18:15, NZ24 20:30 → Vancouver 13:30; Sat 6 Feb AC314 00:15 → Montreal 07:10 (red-eye maximises Montreal time)",
-      "Montreal Sat 6 – Wed 10 Feb",
-      "Wed 10 Feb AC301 Montreal 07:30 → Vancouver 11:25 with cats; ≈32h rest in Vancouver; Thu 11 Feb NZ23 19:35 → Auckland 05:30 Sat 13 Feb (cats to quarantine); NZ417 10:05 → Wellington 11:15",
+      "Montreal Sat 6 – Thu 11 Feb",
+      "Thu 11 Feb AC301 Montreal 07:30 → Vancouver 11:25 with cats in cargo (never separated); ≈8h in Vancouver; NZ23 19:35 → Auckland 05:30 Sat 13 Feb (cats to quarantine); NZ417 10:05 → Wellington 11:15",
       "Quarantine Sat 13 – Tue 23 Feb (Day 10 = Tue 23, avoids Wed/Thu surcharge). Drive to Auckland and collect Tue 23 Feb — extra leave day. Total leave 5 days"
     ]}
 ];
@@ -259,11 +259,10 @@ function defaultItems(){
     ["Cats & paperwork","Air Canada YUL→YVR pet cargo / checked pet confirmed","Winter rules (1 Nov–31 Mar): no hold pets under 4.5 kg, no 737 MAX 8 hold, A320 hold unheated. AC301 A330 is a widebody with heated hold — confirm for the actual aircraft."],
     ["Cats & paperwork","Pre-export vet inspection booked","In the 2 days before shipment, counted back from the Vancouver departure."],
     ["Cats & paperwork","CFIA endorsement arranged","CFIA cannot endorse after the cats leave Canada — sequence it before the Vancouver departure."],
-    ["Cats & paperwork","Vancouver overnight two-shipment structure confirmed in writing","Safest as two shipments (Montreal→Vancouver domestic, then Vancouver→Auckland export), vet windows counted from Vancouver departure. Get the transporter to confirm in writing."],
+    ["Cats & paperwork","Same-day Vancouver cargo transfer confirmed in writing","Cats fly with you Montreal→Vancouver→Auckland on Thu 11 Feb, never separated. Transporter to confirm same-day transfer, where cats wait during the ≈8h Vancouver layover, and vet/CFIA windows counted from the Vancouver departure."],
     ["Cats & paperwork","IATA crates sorted","One crate per cat, IATA standards, sized and labelled."],
     ["Cats & paperwork","Auckland quarantine collection confirmed","Cats arrive Auckland Sat 13 Feb 05:30; facility airport pickup quoted NZ$200 (outside 18:00–05:00 after-hours window — confirm). Release Tue 23 Feb avoids Wed/Thu MPI travel surcharge."],
     ["Cats & paperwork","Drive Auckland → Wellington with cats","Collect Tue 23 Feb early afternoon (confirm exact time); drive up Mon 22 Feb evening. Quarantine quote NZ$2,521.41 incl. GST, valid 14 days, excludes import permit."],
-    ["Stay & logistics","Vancouver relative overnight confirmed","Return night with the cats so they rest before the long haul (plus outbound night if you choose that option)."],
   ];
   return raw.map(function(r, i){
     return { id:"item-"+(i+1), category:r[0], title:r[1], hint:r[2],
