@@ -102,8 +102,8 @@
     <div class="callout danger">
       <b>⚠️ First check: rabies sample date</b>
       MPI requires the blood <em>sample</em> (not the result) to be taken at least
-      <strong>3 months before shipment</strong> — for early February, drawn on or before
-      roughly <strong>6–13 Nov 2026</strong>. If it was drawn later, the trip must slip.
+      <strong>3 months before shipment</strong> — for the 11 Feb shipment, drawn on or before
+      roughly <strong>11 Nov 2026</strong>. If it was drawn later, the trip must slip.
     </div>
     <div class="callout warn">
       <b>⏰ MPI permit + quarantine: start now</b>
@@ -113,25 +113,23 @@
     </div>
   </div>
 
-  <h2>1 · Choose your itinerary</h2>
+  <h2>1 · Itinerary — Option B1 (chosen)</h2>
   <div class="cards" id="optionCards"></div>
-
-  <h3>All options compared</h3>
-  <div class="tablewrap">
-    <table id="optionTable">
-      <thead><tr>
-        <th>Pick</th><th>Option</th><th>Leave days</th><th>Depart WLG</th>
-        <th>Montreal</th><th>Cats YUL→YVR / YVR→AKL</th><th>Home WLG</th>
-        <th>Total before promo</th><th>With 30% promo est.</th>
-      </tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-  <p class="hint">Estimates checked 12 Dec 2026, economy, 1 adult. Air NZ return Wellington⇄Vancouver
-  (NZ24 out 20:30→13:30, NZ23 back 19:35→05:30+2) + separate Air Canada return Vancouver⇄Montreal.
-  Return always includes the Vancouver overnight for the cats and a ≈6¾h Auckland layover.
-  Promo estimate assumes 30% off the Air Canada base fare only. Cat cargo, quarantine, vet/CFIA
-  and transporter fees are not included.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Leg</th><th>Date</th><th>Flight / plan</th><th>Times</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Wellington → Auckland</td><td>Fri 5 Feb 2027</td><td>NZ468 · A320</td><td>17:10 → 18:15</td><td>Transit Auckland 2h 15m</td></tr>
+      <tr><td>Auckland → Vancouver</td><td>Fri 5 Feb 2027</td><td>NZ24 · 777-300ER</td><td>20:30 → 13:30 Fri</td><td>Economy (S), 1 bag 23kg</td></tr>
+      <tr><td>Vancouver → Montreal</td><td>Sat 6 Feb 2027</td><td>AC314 red-eye</td><td>00:15 → 07:10</td><td>Maximises Montreal time; or overnight in Vancouver + daytime flight</td></tr>
+      <tr><td>Montreal</td><td>Sat 6 – Wed 10 Feb</td><td>With family, friends &amp; cats</td><td>—</td><td>Waitangi weekend (Mon 8 Feb holiday)</td></tr>
+      <tr><td>Montreal → Vancouver (with cats)</td><td>Wed 10 Feb 2027</td><td>AC301 · A330</td><td>07:30 → 11:25</td><td>Cats in cargo; confirm pet acceptance/aircraft</td></tr>
+      <tr><td>Vancouver rest</td><td>Wed 10 – Thu 11 Feb</td><td>Overnight at relative's</td><td>≈32 hours</td><td>Cats rest a full night + day before long haul</td></tr>
+      <tr><td>Vancouver → Auckland (with cats)</td><td>Thu 11 Feb 2027</td><td>NZ23 · 777-300ER</td><td>19:35 → 05:30 Sat 13 Feb</td><td>Cats go straight to Auckland quarantine on arrival</td></tr>
+      <tr><td>Auckland → Wellington (Chen)</td><td>Sat 13 Feb 2027</td><td>NZ417 · A320</td><td>10:05 → 11:15</td><td>Transit Auckland 4h 35m; home Sat, recover Sun</td></tr>
+      <tr><td>Quarantine, Auckland</td><td>Sat 13 – Tue 23 Feb</td><td>10-day minimum (Day 0 = 13 Feb, Day 10 = 23 Feb)</td><td>Release Tue 23 Feb, collect early afternoon*</td><td>Tuesday release avoids the Wed/Thu MPI travel surcharge in the quote</td></tr>
+      <tr><td>Drive collection</td><td>Tue 23 Feb 2027</td><td>Drive Auckland → Wellington with cats</td><td>Collect ~13:00–14:30*</td><td>Extra leave day Tue 23 Feb; drive up Mon evening (halfway/Auckland) to avoid a 4am start</td></tr>
+    </tbody></table></div>
+  <p class="hint">*Release/collection time to be confirmed by the facility after MPI's first inspection; collection is generally early afternoon on release day. Leave: Tue 9 – Fri 12 Feb (4 days) + Tue 23 Feb collection (1 day) = 5 days total. Quarantine quote received: NZ$2,521.41 total incl. GST for 10 days / 2 cats (valid 14 days; excludes MPI import permit application). Arrival Sat 05:30 is outside the quote's after-hours pickup window (18:00–05:00), so the NZ$200 airport pickup in the quote applies, not the NZ$330 fee — confirm with facility. Flight estimates checked 12 Dec 2026, economy, 1 adult; Air Canada promo estimate assumes 30% off base fare only. Cat cargo, vet/CFIA and transporter fees not included.</p>
 
   <h2>2 · Budget &amp; progress</h2>
   <div class="summary">
@@ -146,7 +144,7 @@
       <div class="sub">Sum of prices you fill in below</div>
     </div>
     <div class="stat">
-      <div class="label">Estimated flights (selected option)</div>
+      <div class="label">Estimated flights (Option B1)</div>
       <div class="value" id="estFlights">—</div>
       <div class="sub" id="estFlightsSub">Estimate only, not counted in actuals</div>
     </div>
@@ -193,47 +191,23 @@ var STATUSES = ["Not started", "In progress", "Booked", "Confirmed", "Done"];
 var CATEGORIES = ["Annual leave", "Flights", "Cats & paperwork", "Stay & logistics", "Other"];
 
 var OPTIONS = [
-  { id:"B1", name:"Option B1", badge:"Recommended", featured:true,
-    tagline:"Leave after Waitangi — depart Fri 5 Feb",
-    leave:"4 (9–12 Feb)", depart:"Fri 5 Feb", montreal:"6–10 Feb",
+  { id:"B1", name:"Option B1 — chosen", badge:"Chosen", featured:true,
+    tagline:"Depart Fri 5 Feb · home Sat 13 Feb · collect cats Tue 23 Feb",
+    leave:"5 (9–12 Feb + 23 Feb)", depart:"Fri 5 Feb", montreal:"6–10 Feb",
     cats:"10 Feb / 11 Feb", home:"Sat 13 Feb",
     total:"≈ CAD 2,705–2,825 (NZ$3,496–3,651)", promo:"≈ CAD 2,546–2,632 (NZ$3,291–3,402)",
     promoShort:"CAD 2,546–2,632",
     points:[
-      "Fri 5 Feb: Wellington ~17:10 → Auckland, NZ24 20:30 → Vancouver 13:30; then 00:15 red-eye AC314 → Montreal Sat 07:10, or overnight in Vancouver + daytime flight Sat 6 Feb",
-      "Montreal Sat 6 – Wed 10 Feb (Chinese New Year / Waitangi weekend)",
-      "Cats: Wed 10 Feb AC301 Montreal 07:30 → Vancouver 11:25, overnight rest, Thu 11 Feb NZ23 19:35 → Auckland 05:30 Sat 13 Feb, ~12:15 → Wellington early afternoon (Auckland layover ≈6¾h)",
-      "Home Sat 13 Feb, Sunday to recover, work Mon 15 Feb. Only 4 leave days (Tue 9 – Fri 12 Feb)"
-    ]},
-  { id:"A1", name:"Option A1", badge:"Most Montreal time", featured:true,
-    tagline:"Leave before Waitangi — depart Sat 30 Jan",
-    leave:"5 (1–5 Feb)", depart:"Sat 30 Jan", montreal:"31 Jan–5 Feb",
-    cats:"5 Feb / 6 Feb", home:"Mon 8 Feb (holiday)",
-    total:"≈ CAD 2,850–2,897 (NZ$3,684–3,745)", promo:"≈ CAD 2,672–2,706 (NZ$3,454–3,498)",
-    promoShort:"CAD 2,672–2,706",
-    points:[
-      "Sat 30 Jan: Wellington ~17:10 → Auckland, NZ24 20:30 → Vancouver 13:30; then 00:15 red-eye AC314 → Montreal Sun 07:10, or overnight in Vancouver + daytime flight Sun 31 Jan",
-      "Montreal Sun 31 Jan – Fri 5 Feb (about a day more than B1)",
-      "Cats: Fri 5 Feb AC301 Montreal 07:30 → Vancouver 11:25, overnight rest, Sat 6 Feb NZ23 19:35 → Auckland 05:30 Mon 8 Feb, ~12:15 → Wellington early afternoon (Auckland layover ≈6¾h)",
-      "Home Mon 8 Feb (observed Waitangi holiday), work Tue 9 Feb. 5 leave days (Mon 1 – Fri 5 Feb), ≈CAD 125 more than B1"
-    ]},
-  { id:"B2", name:"Option B2", leave:"4", depart:"Sat 6 Feb", montreal:"7–11 Feb",
-    cats:"11 Feb / 12 Feb", home:"Sun 14 Feb",
-    total:"≈ CAD 3,184 (NZ$4,115)", promo:"≈ CAD 3,010 (NZ$3,890)", promoShort:"CAD 3,010" },
-  { id:"A2", name:"Option A2", leave:"5 + 1", depart:"Sun 31 Jan", montreal:"1–6 Feb",
-    cats:"6 Feb / 7 Feb", home:"Tue 9 Feb ⚠️ workday",
-    total:"≈ CAD 2,645 (NZ$3,418)", promo:"≈ CAD 2,519 (NZ$3,255)", promoShort:"CAD 2,519" },
-  { id:"B3", name:"Option B3", leave:"4 + 1", depart:"Sun 7 Feb", montreal:"8–12 Feb",
-    cats:"12 Feb / 13 Feb", home:"Mon 15 Feb ⚠️ workday",
-    total:"≈ CAD 2,705 (NZ$3,496)", promo:"≈ CAD 2,546 (NZ$3,291)", promoShort:"CAD 2,546" },
-  { id:"A3", name:"Option A3", leave:"5 (+Fri pm)", depart:"Fri 29 Jan", montreal:"30 Jan–4 Feb",
-    cats:"4 Feb / 5 Feb", home:"Sun 7 Feb",
-    total:"≈ CAD 3,353 (NZ$4,334)", promo:"≈ CAD 3,175 (NZ$4,104)", promoShort:"CAD 3,175" }
+      "Fri 5 Feb NZ468 Wellington 17:10 → Auckland 18:15, NZ24 20:30 → Vancouver 13:30; Sat 6 Feb AC314 00:15 → Montreal 07:10 (red-eye maximises Montreal time)",
+      "Montreal Sat 6 – Wed 10 Feb",
+      "Wed 10 Feb AC301 Montreal 07:30 → Vancouver 11:25 with cats; ≈32h rest in Vancouver; Thu 11 Feb NZ23 19:35 → Auckland 05:30 Sat 13 Feb (cats to quarantine); NZ417 10:05 → Wellington 11:15",
+      "Quarantine Sat 13 – Tue 23 Feb (Day 10 = Tue 23, avoids Wed/Thu surcharge). Drive to Auckland and collect Tue 23 Feb — extra leave day. Total leave 5 days"
+    ]}
 ];
 
 function defaultItems(){
   var raw = [
-    ["Annual leave","Annual leave request submitted","Dates depend on your chosen option — B1: Tue 9–Fri 12 Feb (4 days); A1: Mon 1–Fri 5 Feb (5 days)."],
+    ["Annual leave","Annual leave request submitted","B1 chosen: Tue 9–Fri 12 Feb (4 days) + Tue 23 Feb for driving to Auckland to collect the cats (1 day) = 5 days total."],
     ["Annual leave","Annual leave approved","Tick once your manager/HR confirms. Note the approval reference."],
     ["Flights","Air NZ return Wellington ⇄ Vancouver","NZ24 out 20:30→13:30, NZ23 back 19:35→05:30+2. 1 checked bag included in sampled fares."],
     ["Flights","Air Canada return Vancouver ⇄ Montreal","Use your 30% promo code (estimate assumes 30% off base fare only). Standard economy; checked bag extra."],
@@ -243,14 +217,14 @@ function defaultItems(){
     ["Cats & paperwork","MPI import permit application submitted","Apply ≥8 weeks ahead; allow 30 working days. Application must include the signed quarantine booking."],
     ["Cats & paperwork","Quarantine facility booked (Auckland)","10-day minimum at an MPI-approved facility. Cats arrive Auckland only and go straight to quarantine — they don't continue to Wellington on arrival day."],
     ["Cats & paperwork","Pet transporter engaged","Air NZ international pets must be booked through an approved pet transporter — no direct public bookings."],
-    ["Cats & paperwork","Air NZ cargo cat acceptance confirmed for YVR departure day","Live animals may not be accepted every day — confirm Thu 11 Feb (B1) or Sat 6 Feb (A1) before locking in your own ticket."],
+    ["Cats & paperwork","Air NZ cargo cat acceptance confirmed for YVR departure day","Live animals may not be accepted every day — confirm Thu 11 Feb before locking in your own ticket."],
     ["Cats & paperwork","Air Canada YUL→YVR pet cargo / checked pet confirmed","Winter rules (1 Nov–31 Mar): no hold pets under 4.5 kg, no 737 MAX 8 hold, A320 hold unheated. AC301 A330 is a widebody with heated hold — confirm for the actual aircraft."],
     ["Cats & paperwork","Pre-export vet inspection booked","In the 2 days before shipment, counted back from the Vancouver departure."],
     ["Cats & paperwork","CFIA endorsement arranged","CFIA cannot endorse after the cats leave Canada — sequence it before the Vancouver departure."],
     ["Cats & paperwork","Vancouver overnight two-shipment structure confirmed in writing","Safest as two shipments (Montreal→Vancouver domestic, then Vancouver→Auckland export), vet windows counted from Vancouver departure. Get the transporter to confirm in writing."],
     ["Cats & paperwork","IATA crates sorted","One crate per cat, IATA standards, sized and labelled."],
-    ["Cats & paperwork","Auckland quarantine collection confirmed","Confirm the facility collects on your arrival day (incl. weekend/holiday — Mon 8 Feb is the observed Waitangi holiday)."],
-    ["Cats & paperwork","Post-quarantine AKL→WLG domestic pet travel","After quarantine release; Air NZ domestic pet travel estimated NZ$120/carrier."],
+    ["Cats & paperwork","Auckland quarantine collection confirmed","Cats arrive Auckland Sat 13 Feb 05:30; facility airport pickup quoted NZ$200 (outside 18:00–05:00 after-hours window — confirm). Release Tue 23 Feb avoids Wed/Thu MPI travel surcharge."],
+    ["Cats & paperwork","Drive Auckland → Wellington with cats","Collect Tue 23 Feb early afternoon (confirm exact time); drive up Mon 22 Feb evening. Quarantine quote NZ$2,521.41 incl. GST, valid 14 days, excludes import permit."],
     ["Stay & logistics","Vancouver relative overnight confirmed","Return night with the cats so they rest before the long haul (plus outbound night if you choose that option)."],
     ["Stay & logistics","Montreal stay arranged","Where you'll stay with the cats before departure."],
     ["Stay & logistics","Airport transfers","Wellington, Vancouver, Montreal, Auckland as needed."],
@@ -304,20 +278,10 @@ function renderOptions(){
       '<div class="hint">Before promo: ' + esc(o.total) + "</div>" +
       "<ul>" + o.points.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
       '<label class="pick"><input type="radio" name="preferred" value="' + o.id + '"' +
-        (sel ? " checked" : "") + "> ⭐ My preferred option</label></div>";
+        (sel ? " checked" : "") + "> Chosen itinerary</label></div>";
   }).join("");
   document.getElementById("optionCards").innerHTML = cards;
 
-  var rows = OPTIONS.map(function(o){
-    var sel = state.selectedOption === o.id;
-    return '<tr class="' + (sel ? "selected" : "") + '">' +
-      '<td><input type="radio" name="preferredTable" value="' + o.id + '"' + (sel ? " checked" : "") +
-        ' aria-label="Prefer ' + o.id + '"></td>' +
-      "<td>" + esc(o.id) + (o.id==="B1" ? " ⭐" : "") + "</td><td>" + esc(o.leave) + "</td><td>" +
-      esc(o.depart) + "</td><td>" + esc(o.montreal) + "</td><td>" + esc(o.cats) + "</td><td>" +
-      esc(o.home) + "</td><td>" + esc(o.total) + "</td><td>" + esc(o.promo) + "</td></tr>";
-  }).join("");
-  document.querySelector("#optionTable tbody").innerHTML = rows;
 
   var chosen = optionById(state.selectedOption);
   document.getElementById("estFlights").textContent = chosen.promoShort;
